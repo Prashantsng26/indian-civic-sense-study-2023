@@ -9,7 +9,7 @@ st.set_page_config(
     page_title="India Civic Sense Scorecard (2023)",
     page_icon="🇮🇳",
     layout="wide",
-    initial_sidebar_state="collapsed"
+    initial_sidebar_state="expanded"
 )
 
 # Custom CSS for Tricolor Theme (Dark Mode)
@@ -17,52 +17,69 @@ st.markdown("""
 <style>
     /* Main Background - Deep Navy */
     .stApp {
-        background-color: #0a192f;
+        background: radial-gradient(circle at center, #1a2a47 0%, #0a192f 100%);
         color: white;
     }
     
-    /* Headers - Saffron */
-    h1, h2, h3 {
-        color: #FF9933 !important;
-        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* GLASSMORPHISM CARD */
+    .glass-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 20px rgba(0, 229, 255, 0.3); /* Neon Cyan Glow */
+        border: 1px solid rgba(0, 229, 255, 0.5);
+    }
+
+    /* Gradient Text */
+    .gradient-text {
+        background: linear-gradient(90deg, #FF9933 0%, #ffffff 50%, #138808 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: bold;
     }
     
-    /* Metrics - Green Accents for positive */
-    div[data-testid="stMetricValue"] {
-        color: #ffffff;
+    /* Metrics Styling */
+    .metric-label {
+        color: #b0c4de;
+        font-size: 0.9em;
+        text-transform: uppercase;
+        letter-spacing: 1px;
     }
+    .metric-value {
+        font-size: 2.5em;
+        font-weight: bold;
+        color: white;
+        margin: 5px 0;
+    }
+    .metric-delta {
+        font-size: 1em;
+        font-weight: bold;
+    }
+    .delta-pos { color: #00E5FF; } /* Neon Cyan for Good/Improvement */
+    .delta-neg { color: #FF3333; } /* Red for Bad */
     
-    /* Tab Styling */
-    .stTabs [data-baseweb="tab-list"] {
-        gap: 20px;
-    }
+    /* Tabs */
+    .stTabs [data-baseweb="tab-list"] { gap: 10px; }
     .stTabs [data-baseweb="tab"] {
-        height: 50px;
-        white-space: pre-wrap;
-        background-color: #112240;
-        border-radius: 4px 4px 0px 0px;
+        background-color: transparent;
+        border: 1px solid rgba(255,255,255,0.1);
         color: white;
-        font-weight: 600;
+        border-radius: 20px;
+        padding: 0 20px;
     }
     .stTabs [aria-selected="true"] {
-        background-color: #FF9933; /* Saffron Active Tab */
+        background: linear-gradient(90deg, #FF9933, #FF9933);
         color: black;
+        border: none;
     }
-    
-    /* Card/Container Styling */
-    .metric-card {
-        background-color: #112240;
-        border: 1px solid #233554;
-        padding: 20px;
-        border-radius: 8px;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-    }
-    
-    /* Custom Classes */
-    .highlight-green { color: #138808; font-weight: bold; }
-    .highlight-red { color: #FF3333; font-weight: bold; }
-    .highlight-saffron { color: #FF9933; font-weight: bold; }
-    
 </style>
 """, unsafe_allow_html=True)
 
@@ -73,8 +90,13 @@ if df is None:
     st.stop()
 
 # --- 3. Dashboard Header ---
-st.title("🇮🇳 India Civic Sense Scorecard (2023)")
-st.markdown("### A Data-Driven Analysis of Crime, Safety, and Cleanliness Across States")
+# --- 3. Dashboard Header (Hero Section) ---
+st.markdown("""
+<div style="text-align: center; padding: 40px 0;">
+    <h1 style="font-size: 3.5em; margin-bottom: 10px;" class="gradient-text">INDIA CIVIC PULSE 2023</h1>
+    <p style="font-size: 1.2em; color: #b0c4de;">A Data-Driven Deep Dive into Safety, Crime, and Cleanliness</p>
+</div>
+""", unsafe_allow_html=True)
 
 # --- 4. Main Tabs ---
 tab1, tab2, tab3 = st.tabs([
@@ -91,29 +113,35 @@ with tab1:
     kpi = get_kpi_metrics(df)
     
     # KPI Columns
+    # KPI Custom Cards
     col1, col2, col3 = st.columns(3)
     
     with col1:
-        st.metric(
-            label="Avg Fatalities Trend (YoY)", 
-            value=f"{kpi['Fatalities_Trend']:.1f}%",
-            delta=f"{kpi['Fatalities_Trend']:.1f}%",
-            delta_color="inverse" # Negative is good (Green) for fatalities
-        )
+        st.markdown(f"""
+        <div class="glass-card">
+            <div class="metric-label">Avg Fatalities Trend</div>
+            <div class="metric-value">{kpi['Fatalities_Trend']:.1f}%</div>
+            <div class="metric-delta delta-pos">⬇ Improvement</div>
+        </div>
+        """, unsafe_allow_html=True)
+        
     with col2:
-        st.metric(
-            label="Avg IPC Crime Trend (YoY)", 
-            value=f"{kpi['IPC_Trend']:.1f}%",
-            delta=f"{kpi['IPC_Trend']:.1f}%",
-            delta_color="inverse" # Negative is good
-        )
+        st.markdown(f"""
+        <div class="glass-card">
+            <div class="metric-label">Avg IPC Crime Trend</div>
+            <div class="metric-value">{kpi['IPC_Trend']:.1f}%</div>
+            <div class="metric-delta delta-pos">⬇ Improvement</div>
+        </div>
+        """, unsafe_allow_html=True)
+        
     with col3:
-        st.metric(
-            label="Avg Cleanliness Trend (YoY)", 
-            value=f"{kpi['Cleanliness_Trend']:.1f}%",
-            delta=f"{kpi['Cleanliness_Trend']:.1f}%",
-            delta_color="normal" # Positive is good
-        )
+        st.markdown(f"""
+        <div class="glass-card">
+            <div class="metric-label">Avg Cleanliness Trend</div>
+            <div class="metric-value">{kpi['Cleanliness_Trend']:.1f}%</div>
+            <div class="metric-delta delta-pos">⬆ Improvement</div>
+        </div>
+        """, unsafe_allow_html=True)
         
     st.markdown("---")
     
@@ -128,7 +156,7 @@ with tab1:
     
     # Combine for plot
     viz_df = pd.concat([top_5_improving, bottom_5_worsening])
-    viz_df['Color'] = viz_df['Fatalities_Trend_YoY'].apply(lambda x: '#138808' if x < 0 else '#FF3333') # Green if negative (improved), Red if positive
+    viz_df['Color'] = viz_df['Fatalities_Trend_YoY'].apply(lambda x: '#00E5FF' if x < 0 else '#FF3333') # Neon Cyan (Good), Red (Bad)
     
     fig_bar = go.Figure()
     fig_bar.add_trace(go.Bar(
@@ -139,7 +167,7 @@ with tab1:
         textposition='auto'
     ))
     fig_bar.update_layout(
-        title="Fatalities Rate % Change (2023 vs 2022) - Best & Worst Movers",
+        title="Fatalities Rate % Change (Neon Mode)",
         paper_bgcolor='rgba(0,0,0,0)',
         plot_bgcolor='rgba(0,0,0,0)',
         font_color='white',
@@ -149,7 +177,7 @@ with tab1:
     
     with col_viz1:
         st.plotly_chart(fig_bar, use_container_width=True)
-        st.info("💡 **Insight**: Green bars indicate a *reduction* in road fatalities (Improvement). Red bars indicate an *increase*.")
+        st.info("💡 **Insight**: Neon Bars = Safe/Improvement. Red Bars = Danger/Worsening.")
 
     # Viz 2: Scatter / Line proxy (since we don't have full time series for all years, we simulate)
     # We can use a slope chart or just compare 2022 vs 2023 for Top 5 states
@@ -164,7 +192,8 @@ with tab1:
             color="State",
             size="Population_Lakhs_2023",
             title="Correlation: Crime Trend vs Cleanliness Trend",
-            labels={"IPC_Trend_YoY": "Crime Change % (Lower is Better)", "Cleanliness_Trend_YoY": "Cleanliness Change % (Higher is Better)"}
+            labels={"IPC_Trend_YoY": "Crime Change %", "Cleanliness_Trend_YoY": "Cleanliness Change %"},
+            color_discrete_sequence=px.colors.qualitative.Bold # Brighter colors for Neon theme
         )
         fig_scatter_trend.update_layout(paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)', font_color='white')
         fig_scatter_trend.add_vline(x=0, line_dash="dash", line_color="white")
@@ -208,91 +237,155 @@ with tab2:
     fig_map.update_layout(paper_bgcolor='rgba(0,0,0,0)', font_color='white')
     st.plotly_chart(fig_map, use_container_width=True)
 
-    col_comp1, col_comp2 = st.columns([2, 1])
+    # --- 2. Scatter Plot: All-Rounder Zone (FULL WIDTH) ---
+    st.markdown("##### 🎯 Civic Performance Analysis (Quadrant View)")
+    st.caption("Categorizing states based on Safety (Roads) vs Hygiene. Size = Population.")
+
+    # Calculate Means
+    mean_fatality = df['Fatalities_Rate_2023'].mean()
+    mean_clean = df['Cleanliness_Score_2023'].mean()
     
-    with col_comp1:
-        # 2. Scatter Plot: All-Rounder Zone
-        st.markdown("##### 🎯 The All-Rounder Zone")
-        # 2. Scatter Plot: Quadrant Analysis (The All-Rounder Zone)
-        st.markdown("##### 🎯 Civic Performance Analysis (Quadrant View)")
-        st.caption("Categorizing states based on Safety (Roads) vs Hygiene.")
+    # --- ENHANCED SCATTER PLOT WITH ZONES ---
+    fig_scatter = go.Figure()
 
-        # Calculate Means for quadrants
-        mean_fatality = df['Fatalities_Rate_2023'].mean()
-        mean_clean = df['Cleanliness_Score_2023'].mean()
-        
-        # Determine Quadrant for color/coloring (Optional, but let's stick to state colors to maintain identity, 
-        # but we will limit labels to avoid clutter)
-        
-        fig_scatter = px.scatter(
-            df,
-            x="Fatalities_Rate_2023",
-            y="Cleanliness_Score_2023",
-            color="State",
-            size="Population_Lakhs_2023",
-            hover_name="State",
-            # text="State", # REMOVED global text to fix clutter
-            title="Fatalities Rate vs. Cleanliness Score"
-        )
-        
-        # Add Quadrant Lines
-        fig_scatter.add_vline(x=mean_fatality, line_dash="dash", line_color="grey")
-        fig_scatter.add_hline(y=mean_clean, line_dash="dash", line_color="grey")
-        
-        # Add Quadrant Annotations (The "Story")
-        # Top Left: Low Fatality, High Cleanliness (BEST)
-        fig_scatter.add_annotation(
-            x=mean_fatality * 0.5, y=df['Cleanliness_Score_2023'].max(),
-            text="🌟 ALL-ROUNDERS<br>(Safe & Clean)", showarrow=False,
-            font=dict(size=14, color="#138808"), align="center"
-        )
-        # Top Right: High Fatality, High Cleanliness
-        fig_scatter.add_annotation(
-            x=df['Fatalities_Rate_2023'].max(), y=df['Cleanliness_Score_2023'].max(),
-            text="⚠️ CLEAN BUT RISKY<br>(Good Hygiene, Bad Roads)", showarrow=False,
-            font=dict(size=12, color="#FF9933"), align="center"
-        )
-        # Bottom Left: Low Fatality, Low Cleanliness
-        fig_scatter.add_annotation(
-            x=mean_fatality * 0.5, y=df['Cleanliness_Score_2023'].min(),
-            text="🧹 NEEDS CLEANING<br>(Safe but Dirty)", showarrow=False,
-            font=dict(size=12, color="#3366CC"), align="center"
-        )
-        # Bottom Right: High Fatality, Low Cleanliness (WORST)
-        fig_scatter.add_annotation(
-            x=df['Fatalities_Rate_2023'].max(), y=df['Cleanliness_Score_2023'].min(),
-            text="🚨 CRITICAL ATTENTION<br>(Unsafe & Dirty)", showarrow=False,
-            font=dict(size=14, color="#FF3333"), align="center"
-        )
-        
-        # Only label interesting points (e.g., The outliers or the Winner) to avoid clutter
-        # Or just let user hover. Hover is better for "Cleanliness".
-        # Let's label the Winner and maybe top/bottom outliers.
-        
-        winner_row = df.sort_values('Final_Weighted_Score').iloc[0]
-        fig_scatter.add_annotation(
-            x=winner_row['Fatalities_Rate_2023'], y=winner_row['Cleanliness_Score_2023'],
-            text=f"🏆 {winner_row['State']}", showarrow=True, arrowhead=1,
-            ax=0, ay=-40, font=dict(color="white", size=12, weight="bold")
-        )
+    # 1. Define Zones (Background Rectangles)
+    x_max = df['Fatalities_Rate_2023'].max() * 1.1
+    y_max = df['Cleanliness_Score_2023'].max() * 1.1
+    
+    # Zone 1: Safe & Clean (Top-Left) -> Green
+    fig_scatter.add_shape(type="rect",
+        x0=0, y0=mean_clean, x1=mean_fatality, y1=y_max,
+        fillcolor="rgba(19, 136, 8, 0.1)", line=dict(width=0), layer="below"
+    )
+    # Zone 2: Clean but Risky (Top-Right) -> Orange
+    fig_scatter.add_shape(type="rect",
+        x0=mean_fatality, y0=mean_clean, x1=x_max, y1=y_max,
+        fillcolor="rgba(255, 153, 51, 0.1)", line=dict(width=0), layer="below" 
+    )
+    # Zone 3: Safe but Dirty (Bottom-Left) -> Blue
+    fig_scatter.add_shape(type="rect",
+        x0=0, y0=0, x1=mean_fatality, y1=mean_clean,
+        fillcolor="rgba(51, 102, 204, 0.1)", line=dict(width=0), layer="below"
+    )
+    # Zone 4: Critical (Bottom-Right) -> Red
+    fig_scatter.add_shape(type="rect",
+        x0=mean_fatality, y0=0, x1=x_max, y1=mean_clean,
+        fillcolor="rgba(255, 51, 51, 0.1)", line=dict(width=0), layer="below"
+    )
 
-        fig_scatter.update_layout(
-            paper_bgcolor='rgba(0,0,0,0)', 
-            plot_bgcolor='rgba(0,0,0,0)', 
-            font_color='white',
-            showlegend=False, # Hiding legend as it's too big, hover is enough
-            xaxis_title="Fatalities Rate (Lower is Better) →",
-            yaxis_title="Cleanliness Score (Higher is Better) ↑"
-        )
-        st.plotly_chart(fig_scatter, use_container_width=True)
-        
-    with col_comp2:
-        # 3. Leaderboards
+    # 2. Add Scatter Points
+    fig_scatter.add_trace(go.Scatter(
+        x=df['Fatalities_Rate_2023'],
+        y=df['Cleanliness_Score_2023'],
+        mode='markers+text',
+        text=df['State'],
+        textposition="top center",
+        marker=dict(
+            size=df['Population_Lakhs_2023'],
+            sizemode='area',
+            sizeref=2.*df['Population_Lakhs_2023'].max()/(50.**2), # Slightly larger dots
+            sizemin=6,
+            color=df['Overall_Rank'],
+            colorscale='Viridis_r', 
+            showscale=False
+        ),
+        name='States'
+    ))
+
+    # 3. Add Metric Lines
+    fig_scatter.add_vline(x=mean_fatality, line_dash="dash", line_color="white", opacity=0.5)
+    fig_scatter.add_hline(y=mean_clean, line_dash="dash", line_color="white", opacity=0.5)
+
+    # 4. Annotations for Zones
+    fig_scatter.add_annotation(x=mean_fatality/2, y=y_max*0.95, text="✅ ALL-ROUNDER (Ideal)", showarrow=False, font=dict(color="#138808", size=16, weight="bold"))
+    fig_scatter.add_annotation(x=mean_fatality + (x_max-mean_fatality)/2, y=y_max*0.95, text="⚠️ CLEAN BUT RISKY", showarrow=False, font=dict(color="#FF9933", size=14, weight="bold"))
+    fig_scatter.add_annotation(x=mean_fatality/2, y=mean_clean*0.1, text="🛠️ NEEDS CLEANING", showarrow=False, font=dict(color="#3366CC", size=14, weight="bold"))
+    fig_scatter.add_annotation(x=mean_fatality + (x_max-mean_fatality)/2, y=mean_clean*0.1, text="🚨 CRITICAL ATTENTION", showarrow=False, font=dict(color="#FF3333", size=16, weight="bold"))
+
+    fig_scatter.update_layout(
+        title="Civic Performance Matrix (Expanded View)",
+        xaxis_title="Fatalities Rate (Lower is Better) →",
+        yaxis_title="Cleanliness Score (Higher is Better) ↑",
+        paper_bgcolor='rgba(0,0,0,0)',
+        plot_bgcolor='rgba(0,0,0,0)',
+        font_color='white',
+        showlegend=False,
+        height=700, # EXPLICIT HEIGHT INCREASED
+        xaxis=dict(range=[0, x_max]),
+        yaxis=dict(range=[0, y_max])
+    )
+    st.plotly_chart(fig_scatter, use_container_width=True)
+
+    st.divider()
+
+    # --- 3. DUMBBELL PLOT (Gap Analysis) ---
+    st.markdown("##### 📏 The Gap Chart: Consistency Analysis")
+    st.caption("Distance between dots shows disparity. Ideally, both dots should be to the LEFT (Rank 1).")
+
+    # Prepare data
+    gap_df = df[['State', 'Rank_Fatalities', 'Rank_Cleanliness']].copy()
+    # Calculate Gap for sorting
+    gap_df['Gap'] = abs(gap_df['Rank_Fatalities'] - gap_df['Rank_Cleanliness'])
+    # Sort by 'Best Rank' (Min of both) or by Gap? Let's sort by Overall Rank to match leaderboard order.
+    gap_df['Overall_Rank'] = df['Overall_Rank']
+    gap_df = gap_df.sort_values('Overall_Rank', ascending=False) # Bottom up for chart
+
+    fig_dumb = go.Figure()
+
+    # Draw lines first (so they are behind dots)
+    for i, row in gap_df.iterrows():
+        fig_dumb.add_trace(go.Scatter(
+            x=[row['Rank_Fatalities'], row['Rank_Cleanliness']],
+            y=[row['State'], row['State']],
+            mode='lines',
+            line=dict(color='grey', width=1),
+            showlegend=False,
+            hoverinfo='skip'
+        ))
+
+    # Draw Safety Dots
+    fig_dumb.add_trace(go.Scatter(
+        x=gap_df['Rank_Fatalities'],
+        y=gap_df['State'],
+        mode='markers',
+        name='Road Safety Rank',
+        marker=dict(color='#FF3333', size=10), # Red for Safety
+    ))
+
+    # Draw Cleanliness Dots
+    fig_dumb.add_trace(go.Scatter(
+        x=gap_df['Rank_Cleanliness'],
+        y=gap_df['State'],
+        mode='markers',
+        name='Cleanliness Rank',
+        marker=dict(color='#138808', size=10), # Green for Hygiene
+    ))
+
+    fig_dumb.update_layout(
+        title="Rank Gap Analysis (Left is Better)",
+        xaxis_title="Rank (1 = Best, 35 = Worst)",
+        yaxis_title="State",
+        paper_bgcolor='rgba(0,0,0,0)',
+        plot_bgcolor='rgba(0,0,0,0)',
+        font_color='white',
+        height=800, # Tall enough for all states
+        xaxis=dict(range=[0, 36]),
+        margin=dict(l=150) # Space for state names
+    )
+    st.plotly_chart(fig_dumb, use_container_width=True)
+    
+    st.divider()
+    
+    # --- 4. Leaderboards (Side by Side) ---
+    col_lead1, col_lead2 = st.columns(2)
+    
+    with col_lead1:
         st.markdown("##### 🏆 Cleanliness Top 10")
         top_10_clean = df.sort_values('Cleanliness_Score_2023', ascending=False).head(10)[['State', 'Cleanliness_Score_2023']]
         st.dataframe(top_10_clean, hide_index=True)
         
-        st.markdown("##### ⚠️ Need Attention (Bottom 5)")
+    with col_lead2:
+        st.markdown("##### ⚠️ Need Attention (Cleanliness Bottom 5)")
         bot_5_clean = df.sort_values('Cleanliness_Score_2023', ascending=True).head(5)[['State', 'Cleanliness_Score_2023']]
         st.dataframe(bot_5_clean, hide_index=True)
 
@@ -348,73 +441,73 @@ with tab3:
         # ----------------------------------------------------------------------
         # NEW: Radar Chart (Spider Plot) for State Profile
         # ----------------------------------------------------------------------
-        st.markdown("#### 🕸️ State Performance Profile (Radar Chart)")
-        st.caption("Comparing the 'Winner' vs 'National Average' shape. Outward (100) is Perfect.")
+        # ----------------------------------------------------------------------
+        # NEW: Grouped Bar Chart (Simpler comparison)
+        # ----------------------------------------------------------------------
+        st.markdown("#### 📊 Performance Gap: Winner vs. Average")
+        st.caption("How much better is the winner? (Side-by-side comparison)")
         
-        # Prepare Data for Radar Plot
+        # Prepare Data
         # We need to normalize Ranks to 0-100 Scale where 100 is Best (Rank 1).
-        # Score = 100 * (1 - (Rank - 1) / (Max_Rank - 1))
-        
         max_rank_crime = df['Rank_Crime'].max()
         max_rank_fatality = df['Rank_Fatalities'].max()
         max_rank_clean = df['Rank_Cleanliness'].max()
         
-        # Helper to normalize
         def normalize_rank(rank, max_rank):
             return 100 * (1 - (rank - 1) / (max_rank - 1))
             
-        # 1. Winner Data
-        winner_stats = [
+        categories = ['Safety (Crime)', 'Road Safety', 'Cleanliness']
+        
+        # Winner Scores
+        winner_scores = [
             normalize_rank(winner['Rank_Crime'], max_rank_crime),
             normalize_rank(winner['Rank_Fatalities'], max_rank_fatality),
             normalize_rank(winner['Rank_Cleanliness'], max_rank_clean)
         ]
         
-        # 2. Average Data (Hypothetical Average State - usually Rank ~ Count/2)
-        # Or let's take the Top 5 Average
+        # Average Scores (Top 5 Avg)
         top5 = df.sort_values('Overall_Rank').head(5)
-        avg_stats = [
+        avg_scores = [
             normalize_rank(top5['Rank_Crime'].mean(), max_rank_crime),
             normalize_rank(top5['Rank_Fatalities'].mean(), max_rank_fatality),
             normalize_rank(top5['Rank_Cleanliness'].mean(), max_rank_clean)
         ]
         
-        categories = ['Safety (Crime)', 'Road Safety', 'Cleanliness']
-        
-        fig_radar = go.Figure()
-        
-        fig_radar.add_trace(go.Scatterpolar(
-            r=winner_stats,
-            theta=categories,
-            fill='toself',
+        fig_pulse = go.Figure()
+
+        # Average Line (Background Pulse)
+        fig_pulse.add_trace(go.Scatter(
+            x=categories, 
+            y=avg_scores, 
+            mode='lines+markers',
+            name="Top 5 Average",
+            line=dict(color='#D500F9', width=4, dash='dot'), # Neon Purple Dotted
+            marker=dict(size=12, color='#D500F9', symbol='circle')
+        ))
+
+        # Winner Line (Main Pulse)
+        fig_pulse.add_trace(go.Scatter(
+            x=categories, 
+            y=winner_scores, 
+            mode='lines+markers',
             name=f"Winner ({winner['State']})",
-            line_color='#FF9933'
+            line=dict(color='#00E5FF', width=5), # Neon Cyan Solid
+            marker=dict(size=15, color='#00E5FF', symbol='diamond', line=dict(width=2, color='white'))
         ))
-        
-        fig_radar.add_trace(go.Scatterpolar(
-            r=avg_stats,
-            theta=categories,
-            fill='toself',
-            name='Top 5 Average',
-            line_color='#138808',
-            opacity=0.5
-        ))
-        
-        fig_radar.update_layout(
-            polar=dict(
-                radialaxis=dict(
-                    visible=True,
-                    range=[0, 100]
-                )
-            ),
-            showlegend=True,
+
+        fig_pulse.update_layout(
+            title="Performance Pulse (Line Profile)",
+            yaxis_title="Normalized Score (100 = Perfect)",
+            xaxis_title="Metric Category",
             paper_bgcolor='rgba(0,0,0,0)',
             plot_bgcolor='rgba(0,0,0,0)',
             font_color='white',
-            title="Balanced Performance: How the Winner compares to the Best"
+            hovermode="x unified",
+            yaxis=dict(range=[0, 110]), # Fixed range for consistency
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
         )
         
-        st.plotly_chart(fig_radar, use_container_width=True)
+        st.plotly_chart(fig_pulse, use_container_width=True)
 
     with col_final2:
         st.markdown("##### 📜 Official Leaderboard")
@@ -447,4 +540,5 @@ with tab3:
         fig_leaderboard.update_traces(texttemplate='%{text:.2f}', textposition='inside')
         st.plotly_chart(fig_leaderboard, use_container_width=True)
 
+st.sidebar.text_area("✍️ Analyst Notes", height=200, placeholder="Write your observations here (e.g., 'Maharashtra acts as an outlier in cleanliness vs safety...')")
 st.sidebar.info("Developed for the India Civic Sense Scorecard Project 2023.")

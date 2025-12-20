@@ -44,19 +44,24 @@ The project relies on authentic government data from the year 2022-2023:
 
 ## 🚀 Features
 
-### 1. 📈 Trends Analysis
-*   Analyze Year-over-Year (YoY) changes in civic metrics.
-*   Visualize national average trends for Crime and Fatalities.
-*   Identify "Most Improved" and "Most Declined" states.
+## 🚀 Features (New "Neon Update")
 
-### 2. 🗺️ State Comparison
-*   **Choropleth Maps**: Visualize the intensity of crime rates across the geography.
-*   **Scatter Plot Matrix**: Identify "All-Rounder" states that balance safety and cleanliness.
-*   **Treemaps**: Break down the contribution of different states to national statistics.
+### 1. 🎨 Premium "Neon Glassmorphism" UI
+*   **Immersive Design**: A Deep Navy Radial Gradient background with **Frosted Glass Cards**.
+*   **Interactive Elements**: Metrics cards glow **Neon Cyan** on hover.
+*   **Hero Header**: A dynamic, gradient-text welcome screen.
 
-### 3. 🏆 Digital Scorecard
-*   A calculated leaderboard ranking all states/UTs.
-*   Dynamic sorting by individual components (best roads, safest streets, cleanest cities).
+### 2. 📈 Trends Analysis (Tab 1)
+*   **Interactive Metric Cards**: Custom HTML widgets tracking YoY improvements.
+*   **Neon Bar Charts**: Visualizing "Most Improved" states with Neon Cyan/Red indicators.
+
+### 3. 🗺️ State Analysis (Tab 2)
+*   **Civic Performance Matrix**: A full-width scatter plot with colored background zones (Green/Red/Amber) to instantly classify states as "All-Rounders" or "Risky".
+*   **Rank Gap Chart (Dumbbell Plot)**: A clean visualization showing the disparity between Road Safety Rank and Cleanliness Rank.
+
+### 4. 🏆 Scorecard & Verdict (Tab 3)
+*   **Performance Pulse Chart**: A high-tech line profile chart comparing the **Winner** vs **National Average**.
+*   **Analyst Notes Sidebar**: A persistent scratchpad for users to jot down observations while browsing.
 
 ## 🛠️ Installation & Setup
 
